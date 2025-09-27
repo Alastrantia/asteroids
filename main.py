@@ -39,10 +39,9 @@ def main():
                 print("Game Over!")
                 sys.exit(0)
             for shot in shots:
-                asteroid.check_collision(shot)
-                shot.kill()
-                asteroid.kill()
-                continue
+                if asteroid.check_collision(shot):
+                    asteroid.split()
+                    shot.kill()
         
         screen.fill("black")
 
